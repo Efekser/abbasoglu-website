@@ -4,27 +4,31 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 
-const categories = ["Tümü", "Konut", "Ticari", "Karma Kullanım"];
+interface Project {
+  id: string;
+  title: string;
+  category: string;
+  image_url: string | null;
+}
 
-const projects = [
-  { title: "Panorama Rezidans", category: "Konut", image: "/images/projects/proje-1.jpg" },
-  { title: "Merkez İş Kulesi", category: "Ticari", image: "/images/projects/proje-2.jpg" },
-  { title: "Vadi Karma Yaşam Alanı", category: "Karma Kullanım", image: "/images/projects/proje-3.jpg" },
-  { title: "Yeşil Vadi Konutları", category: "Konut", image: "/images/projects/proje-4.jpg" },
-  { title: "Lotus Villaları", category: "Konut", image: "/images/projects/proje-5.jpg" },
-  { title: "Star Plaza", category: "Ticari", image: "/images/projects/proje-6.jpg" },
-  { title: "Marina AVM", category: "Ticari", image: "/images/projects/proje-7.jpg" },
-  { title: "Kent Meydanı Projesi", category: "Karma Kullanım", image: "/images/projects/proje-8.jpg" },
-  { title: "Ufuk Kompleksi", category: "Karma Kullanım", image: "/images/projects/proje-9.jpg" },
-];
-
-export default function ProjectsGallery() {
+export default function ProjectsGallery({ projects }: { projects: Project[] }) {
+  const categories = ["Tümü", ...Array.from(new Set(projects.map((p) => p.category)))];
   const [activeCategory, setActiveCategory] = useState("Tümü");
 
   const filteredProjects =
     activeCategory === "Tümü"
       ? projects
       : projects.filter((p) => p.category === activeCategory);
+
+  if (projects.length === 0) {
+    return (
+      <section className="bg-offwhite px-6 py-20">
+        <div className="mx-auto max-w-7xl text-center text-gray-500">
+          Projeler yakında burada listelenecek.
+        </div>
+      </section>
+    );
+  }
 
   return (
     <section className="bg-offwhite px-6 py-20">
@@ -51,7 +55,7 @@ export default function ProjectsGallery() {
           <AnimatePresence mode="popLayout">
             {filteredProjects.map((project) => (
               <motion.div
-                key={project.title}
+                key={project.id}
                 layout
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -59,13 +63,15 @@ export default function ProjectsGallery() {
                 transition={{ duration: 0.3 }}
                 className="group overflow-hidden rounded-lg bg-white shadow-sm transition-shadow hover:shadow-xl"
               >
-                <div className="relative h-56 w-full overflow-hidden">
-                  <Image
-                    src={project.image}
-                    alt={project.title}
-                    fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                <div className="relative h-56 w-full overflow-hidden bg-gray-100">
+                  {project.image_url && (
+                    <Image
+                      src={project.image_url}
+                      alt={project.title}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  )}
                 </div>
                 <div className="p-6">
                   <span className="mb-2 inline-block rounded-full bg-gold/10 px-3 py-1 text-xs font-semibold text-gold">

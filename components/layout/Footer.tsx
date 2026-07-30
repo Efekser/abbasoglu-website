@@ -100,10 +100,20 @@ export default function Footer() {
 
       {/* Alt Bar - Telif Hakkı */}
       <div className="border-t border-white/10 py-6">
-        <p className="text-center text-xs text-white/50">
-          © {currentYear} Abbasoğlu Mühendislik ve Mimarlık. Tüm hakları
-          saklıdır.
-        </p>
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-3 px-6 sm:flex-row sm:justify-between">
+          <p className="text-center text-xs text-white/50">
+            © {currentYear} Abbasoğlu Mühendislik ve Mimarlık. Tüm hakları
+            saklıdır.
+          </p>
+          <div className="flex gap-4 text-xs text-white/50">
+            <Link href="/gizlilik-politikasi" className="hover:text-gold">
+              Gizlilik Politikası
+            </Link>
+            <Link href="/kvkk-aydinlatma-metni" className="hover:text-gold">
+              KVKK Aydınlatma Metni
+            </Link>
+          </div>
+        </div>
       </div>
     </footer>
   );
