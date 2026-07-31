@@ -16,15 +16,15 @@ export async function middleware(request: NextRequest) {
         },
         setAll(cookiesToSet) {
           cookiesToSet.forEach(({ name, value }) =>
-            request.cookies.set(name, value)
+            request.cookies.set(name, value),
           );
           response = NextResponse.next({ request });
           cookiesToSet.forEach(({ name, value, options }) =>
-            response.cookies.set(name, value, options)
+            response.cookies.set(name, value, options),
           );
         },
       },
-    }
+    },
   );
 
   const {
@@ -33,13 +33,24 @@ export async function middleware(request: NextRequest) {
 
   const { pathname } = request.nextUrl;
 
-  // Giriş yapmamış kullanıcı, /admin/login dışında bir admin sayfasına gitmeye çalışıyorsa
-  if (!user && pathname.startsWith("/admin") && pathname !== "/admin/login") {
+  const publicAdminPaths = [
+    "/admin/login",
+    "/admin/sifremi-unuttum",
+    "/admin/reset-password",
+  ];
+
+  if (
+    !user &&
+    pathname.startsWith("/admin") &&
+    !publicAdminPaths.includes(pathname)
+  ) {
     return NextResponse.redirect(new URL("/admin/login", request.url));
   }
 
-  // Zaten giriş yapmış kullanıcı, tekrar login sayfasına gitmeye çalışıyorsa
-  if (user && pathname === "/admin/login") {
+  if (
+    user &&
+    (pathname === "/admin/login" || pathname === "/admin/sifremi-unuttum")
+  ) {
     return NextResponse.redirect(new URL("/admin", request.url));
   }
 

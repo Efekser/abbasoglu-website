@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -78,6 +79,14 @@ export default function LoginPage() {
               onChange={(e) => setPassword(e.target.value)}
               className="w-full rounded-md border border-gray-300 px-4 py-2.5 text-sm focus:border-gold focus:outline-none focus:ring-1 focus:ring-gold"
             />
+            <div className="mt-2 text-right">
+              <Link
+                href="/admin/sifremi-unuttum"
+                className="text-xs text-gray-500 hover:text-gold hover:underline"
+              >
+                Şifremi unuttum?
+              </Link>
+            </div>
           </div>
 
           {error && (

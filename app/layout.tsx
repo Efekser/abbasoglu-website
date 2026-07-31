@@ -13,9 +13,37 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Abbasoğlu Mühendislik ve Mimarlık",
+  title: {
+    default: "Abbasoğlu Mühendislik ve Mimarlık",
+    template: "%s | Abbasoğlu Mühendislik ve Mimarlık",
+  },
   description:
     "Abbasoğlu Mühendislik ve Mimarlık - Mimarlık, mühendislik ve yapı projelerinde güvenilir çözüm ortağınız.",
+  metadataBase: new URL("https://www.abbasoglu.com"),
+  openGraph: {
+    title: "Abbasoğlu Mühendislik ve Mimarlık",
+    description:
+      "Mimarlık, mühendislik ve yapı projelerinde güvenilir çözüm ortağınız.",
+    url: "https://www.abbasoglu.com",
+    siteName: "Abbasoğlu Mühendislik ve Mimarlık",
+    images: [
+      {
+        url: "/images/logo.png",
+        width: 1080,
+        height: 1080,
+        alt: "Abbasoğlu Mühendislik ve Mimarlık",
+      },
+    ],
+    locale: "tr_TR",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Abbasoğlu Mühendislik ve Mimarlık",
+    description:
+      "Mimarlık, mühendislik ve yapı projelerinde güvenilir çözüm ortağınız.",
+    images: ["/images/logo.png"],
+  },
 };
 
 export default function RootLayout({

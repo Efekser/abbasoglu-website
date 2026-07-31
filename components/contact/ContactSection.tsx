@@ -19,10 +19,17 @@ export default function ContactSection() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setStatus("loading");
 
     const form = e.currentTarget;
     const formData = new FormData(form);
+
+    // Honeypot kontrolü: bu alan doluysa muhtemelen bir bot
+    if (formData.get("botcheck")) {
+      return;
+    }
+
+    setStatus("loading");
+
     formData.append("access_key", process.env.NEXT_PUBLIC_WEB3FORMS_KEY || "");
 
     const name = formData.get("name") as string;
@@ -111,6 +118,16 @@ export default function ContactSection() {
             onSubmit={handleSubmit}
             className="space-y-5 rounded-lg bg-offwhite p-8"
           >
+            {/* Honeypot: botlar için gizli alan, gerçek kullanıcılar görmez */}
+            <input
+              type="checkbox"
+              name="botcheck"
+              className="hidden"
+              style={{ display: "none" }}
+              tabIndex={-1}
+              autoComplete="off"
+            />
+
             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
               <div>
                 <label className="mb-2 block text-sm font-medium text-navy">
